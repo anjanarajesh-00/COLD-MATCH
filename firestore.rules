@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection /users/{userId}: uid (string, immutable), email (string), name (string), phone (string), role (string: 'farmer'|'owner'|'dual'), district (string), createdAt (string, immutable). Managed exclusively by Firebase Admin server routes.
+// - Collection /facilities/{facilityDocId}: server-managed Kerala cold-storage facilities containing unmasked operatorName, operatorPhone, operatorEmail (MUST never be readable directly by browser clients).
+// - Collection /zones/{zoneDocId}: server-managed chamber zones (temperature bounds, total capacity, rates).
+// - Collection /dailyCapacity/{capDocId}: server-managed 30-day rolling capacity ledger mutated atomically via Admin SDK transactions.
+// - Collection /bookings/{bookingId}: server-managed bookings enforcing pending non-locking semantics, atomic accept/cancel transactions, and masked-until-accepted operator contacts.
+//
+// Access Matrix:
+// - /users/{userId} -> get: owner only (request.auth.uid == userId); list/create/update/delete: denied (server Admin SDK only).
+// - /facilities/{facilityDocId} -> read/write: denied (server Admin SDK only; public reads served masked via /api/match and /api/availability-map).
+// - /zones/{zoneDocId} -> read/write: denied (server Admin SDK only).
+// - /dailyCapacity/{capDocId} -> read/write: denied (server Admin SDK only).
+// - /bookings/{bookingId} -> read/write: denied (server Admin SDK only; authenticated farmer/owner views served via /api/bookings after verifyIdToken).
+// - All other paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /facilities/{facilityDocId} {
+      allow read, write: if false;
+    }
+
+    match /zones/{zoneDocId} {
+      allow read, write: if false;
+    }
+
+    match /dailyCapacity/{capDocId} {
+      allow read, write: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

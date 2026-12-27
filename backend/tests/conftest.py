@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -20,8 +19,13 @@ def test_db_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     db_path = tmp_path / "test_coolmatch.db"
     monkeypatch.setenv("COOLMATCH_DB_PATH", str(db_path))
     monkeypatch.setenv("COOLMATCH_SECRET_KEY", "test-secret-key-for-pytest-only-123456")
-    # Use fast scrypt cost in tests (matches production algorithm, avoids CPU stall in CI)
-    monkeypatch.setenv("COOLMATCH_SCRYPT_N", str(2**12))
+    # Fast bcrypt rounds for tests (same bcrypt algorithm, cost 4 in CI)
+    monkeypatch.setenv("COOLMATCH_BCRYPT_ROUNDS", "4")
+    monkeypatch.setenv("COOLMATCH_RATE_LIMIT_ENABLED", "1")
+    monkeypatch.setenv("COOLMATCH_DEV_EMAIL_PREVIEW", "1")
+    from app.core.security import rate_limiter
+
+    rate_limiter.reset()
     return db_path
 
 

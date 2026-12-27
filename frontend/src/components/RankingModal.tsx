@@ -88,7 +88,7 @@ export const RankingModal: React.FC<RankingModalProps> = ({ open, onClose }) => 
               <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <p>
                 <strong>Privacy & atomic bookings:</strong> Operator name, phone, and email are masked across search,
-                map, and assistant until a booking is atomically accepted via SQLite <code>BEGIN IMMEDIATE</code>.
+                map, and assistant until a booking is atomically accepted.
               </p>
             </div>
           </div>

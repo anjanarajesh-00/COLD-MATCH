@@ -1,0 +1,1514 @@
+{
+  "commodities": [
+    {
+      "id": "fish",
+      "name": "Fresh Fish",
+      "name_ml": "പച്ച മീൻ",
+      "category": "fisheries",
+      "min_temp_c": -1.0,
+      "max_temp_c": 2.0,
+      "ideal_temp_c": 0.5,
+      "humidity_pct": 95,
+      "shelf_life_ambient_hours": 8,
+      "shelf_life_chilled_days": 5,
+      "perishability": "critical",
+      "storage_class": "chilled_seafood",
+      "keywords": [
+        "fish",
+        "seafood",
+        "sardine",
+        "mackerel",
+        "mathi",
+        "ayala",
+        "karimeen",
+        "seer",
+        "neymeen",
+        "kingfish",
+        "meen",
+        "meenu",
+        "matsya",
+        "pachameen",
+        "മീൻ",
+        "മീന്",
+        "മത്തി",
+        "അയല",
+        "കരിമീൻ",
+        "നെയ്മീൻ",
+        "ചൂര"
+      ]
+    },
+    {
+      "id": "prawns",
+      "name": "Prawns & Shrimp",
+      "name_ml": "ചെമ്മീൻ",
+      "category": "fisheries",
+      "min_temp_c": -2.0,
+      "max_temp_c": 1.0,
+      "ideal_temp_c": 0.0,
+      "humidity_pct": 95,
+      "shelf_life_ambient_hours": 6,
+      "shelf_life_chilled_days": 4,
+      "perishability": "critical",
+      "storage_class": "chilled_seafood",
+      "keywords": [
+        "prawn",
+        "prawns",
+        "shrimp",
+        "chemmeen",
+        "chemeen",
+        "konchu",
+        "crab",
+        "njandu",
+        "squid",
+        "koonthal",
+        "lobster",
+        "shellfish",
+        "ചെമ്മീൻ",
+        "കൊഞ്ച്",
+        "ഞണ്ട്",
+        "കൂന്തൽ"
+      ]
+    },
+    {
+      "id": "frozen_fish",
+      "name": "Frozen Seafood / Tuna",
+      "name_ml": "ഫ്രോസൺ മത്സ്യം / ചൂര",
+      "category": "fisheries",
+      "min_temp_c": -22.0,
+      "max_temp_c": -18.0,
+      "ideal_temp_c": -20.0,
+      "humidity_pct": 90,
+      "shelf_life_ambient_hours": 6,
+      "shelf_life_chilled_days": 180,
+      "perishability": "high",
+      "storage_class": "frozen",
+      "keywords": [
+        "frozen fish",
+        "frozen seafood",
+        "frozen shrimp",
+        "frozen prawns",
+        "tuna",
+        "export fish",
+        "deep freeze",
+        "iqf",
+        "blast frozen",
+        "choora",
+        "frozen",
+        "ഫ്രോസൺ",
+        "തണുപ്പിച്ച",
+        "ഫ്രോസൺ മീൻ"
+      ]
+    },
+    {
+      "id": "milk",
+      "name": "Milk & Dairy",
+      "name_ml": "പാൽ & പാലുൽപ്പന്നങ്ങൾ",
+      "category": "dairy",
+      "min_temp_c": 1.0,
+      "max_temp_c": 4.0,
+      "ideal_temp_c": 2.5,
+      "humidity_pct": 85,
+      "shelf_life_ambient_hours": 6,
+      "shelf_life_chilled_days": 6,
+      "perishability": "critical",
+      "storage_class": "chilled_dairy",
+      "keywords": [
+        "milk",
+        "dairy",
+        "curd",
+        "yogurt",
+        "paneer",
+        "butter",
+        "cream",
+        "cheese",
+        "paal",
+        "pal",
+        "thairu",
+        "venna",
+        "പാൽ",
+        "തൈര്",
+        "പനീർ",
+        "വെണ്ണ"
+      ]
+    },
+    {
+      "id": "meat",
+      "name": "Poultry & Meat",
+      "name_ml": "കോഴി & മാംസം",
+      "category": "meat",
+      "min_temp_c": -1.0,
+      "max_temp_c": 3.0,
+      "ideal_temp_c": 1.0,
+      "humidity_pct": 88,
+      "shelf_life_ambient_hours": 6,
+      "shelf_life_chilled_days": 5,
+      "perishability": "critical",
+      "storage_class": "chilled_seafood",
+      "keywords": [
+        "meat",
+        "poultry",
+        "chicken",
+        "beef",
+        "mutton",
+        "pork",
+        "duck",
+        "egg",
+        "kozhi",
+        "irachi",
+        "erachi",
+        "mutta",
+        "കോഴി",
+        "ഇറച്ചി",
+        "മാംസം",
+        "താറാവ്"
+      ]
+    },
+    {
+      "id": "banana",
+      "name": "Nendran Banana",
+      "name_ml": "നേന്ത്രപ്പഴം",
+      "category": "horticulture",
+      "min_temp_c": 12.0,
+      "max_temp_c": 15.0,
+      "ideal_temp_c": 13.5,
+      "humidity_pct": 90,
+      "shelf_life_ambient_hours": 72,
+      "shelf_life_chilled_days": 21,
+      "perishability": "moderate",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "banana",
+        "nendran",
+        "ethapazham",
+        "vazha",
+        "vazhapazham",
+        "plantain",
+        "poovan",
+        "robusta",
+        "njali poovan",
+        "നേന്ത്രപ്പഴം",
+        "വാഴപ്പഴം",
+        "ഏത്തപ്പഴം",
+        "പഴം"
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "Mangoes",
+      "name_ml": "മാമ്പഴം",
+      "category": "horticulture",
+      "min_temp_c": 10.0,
+      "max_temp_c": 13.0,
+      "ideal_temp_c": 11.5,
+      "humidity_pct": 88,
+      "shelf_life_ambient_hours": 60,
+      "shelf_life_chilled_days": 18,
+      "perishability": "moderate",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "mango",
+        "mangoes",
+        "manga",
+        "maanga",
+        "mampazham",
+        "alphonso",
+        "priyoor",
+        "മാമ്പഴം",
+        "മാങ്ങ"
+      ]
+    },
+    {
+      "id": "pineapple",
+      "name": "Vazhakulam Pineapple",
+      "name_ml": "കൈതച്ചക്ക",
+      "category": "horticulture",
+      "min_temp_c": 7.0,
+      "max_temp_c": 10.0,
+      "ideal_temp_c": 8.5,
+      "humidity_pct": 88,
+      "shelf_life_ambient_hours": 72,
+      "shelf_life_chilled_days": 21,
+      "perishability": "moderate",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "pineapple",
+        "pineapples",
+        "kaithachakka",
+        "annanas",
+        "vazhakulam",
+        "കൈതച്ചക്ക",
+        "അന്നനാസ്"
+      ]
+    },
+    {
+      "id": "jackfruit",
+      "name": "Jackfruit (Fresh/Pulp)",
+      "name_ml": "ചക്ക",
+      "category": "horticulture",
+      "min_temp_c": 8.0,
+      "max_temp_c": 12.0,
+      "ideal_temp_c": 10.0,
+      "humidity_pct": 85,
+      "shelf_life_ambient_hours": 48,
+      "shelf_life_chilled_days": 14,
+      "perishability": "moderate",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "jackfruit",
+        "chakka",
+        "chakkappazham",
+        "varikka",
+        "koozha",
+        "ചക്ക"
+      ]
+    },
+    {
+      "id": "vegetables",
+      "name": "Leafy & Fresh Vegetables",
+      "name_ml": "പച്ചക്കറികൾ",
+      "category": "horticulture",
+      "min_temp_c": 2.0,
+      "max_temp_c": 6.0,
+      "ideal_temp_c": 4.0,
+      "humidity_pct": 92,
+      "shelf_life_ambient_hours": 24,
+      "shelf_life_chilled_days": 12,
+      "perishability": "high",
+      "storage_class": "chilled_produce",
+      "keywords": [
+        "vegetable",
+        "vegetables",
+        "veggies",
+        "veg",
+        "pachakari",
+        "pachakkari",
+        "greens",
+        "spinach",
+        "cheera",
+        "carrot",
+        "cabbage",
+        "beans",
+        "okra",
+        "vendakka",
+        "bitter gourd",
+        "drumstick",
+        "muringakka",
+        "cucumber",
+        "പച്ചക്കറി",
+        "പച്ചക്കറികൾ",
+        "ചീര",
+        "കാരറ്റ്",
+        "ബീൻസ്",
+        "കാബേജ്"
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": "Tomatoes",
+      "name_ml": "തക്കാളി",
+      "category": "horticulture",
+      "min_temp_c": 8.0,
+      "max_temp_c": 12.0,
+      "ideal_temp_c": 10.0,
+      "humidity_pct": 88,
+      "shelf_life_ambient_hours": 48,
+      "shelf_life_chilled_days": 14,
+      "perishability": "high",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "tomato",
+        "tomatoes",
+        "thakkali",
+        "thakali",
+        "തക്കാളി"
+      ]
+    },
+    {
+      "id": "spices",
+      "name": "Spices (Pepper / Cardamom)",
+      "name_ml": "സുഗന്ധവ്യഞ്ജനങ്ങൾ",
+      "category": "spices",
+      "min_temp_c": 10.0,
+      "max_temp_c": 16.0,
+      "ideal_temp_c": 13.0,
+      "humidity_pct": 62,
+      "shelf_life_ambient_hours": 240,
+      "shelf_life_chilled_days": 180,
+      "perishability": "low",
+      "storage_class": "cool_horticulture",
+      "keywords": [
+        "spice",
+        "spices",
+        "pepper",
+        "cardamom",
+        "elakka",
+        "kurumulaku",
+        "clove",
+        "nutmeg",
+        "ginger",
+        "inchi",
+        "turmeric",
+        "manjal",
+        "cinnamon",
+        "സുഗന്ധവ്യഞ്ജനം",
+        "കുരുമുളക്",
+        "ഏലക്ക",
+        "ഇഞ്ചി",
+        "മഞ്ഞൾ"
+      ]
+    },
+    {
+      "id": "flowers",
+      "name": "Cut Flowers & Jasmine",
+      "name_ml": "പൂക്കൾ / മുല്ലപ്പൂ",
+      "category": "floriculture",
+      "min_temp_c": 2.0,
+      "max_temp_c": 5.0,
+      "ideal_temp_c": 3.5,
+      "humidity_pct": 92,
+      "shelf_life_ambient_hours": 12,
+      "shelf_life_chilled_days": 8,
+      "perishability": "high",
+      "storage_class": "chilled_produce",
+      "keywords": [
+        "flower",
+        "flowers",
+        "jasmine",
+        "mulla",
+        "mullappoo",
+        "rose",
+        "marigold",
+        "orchid",
+        "floriculture",
+        "poovu",
+        "pookkal",
+        "പൂക്കൾ",
+        "മുല്ലപ്പൂ",
+        "പൂവ്"
+      ]
+    },
+    {
+      "id": "ice_cream",
+      "name": "Ice Cream & Frozen Food",
+      "name_ml": "ഐസ്ക്രീം & ഫ്രോസൺ",
+      "category": "frozen",
+      "min_temp_c": -24.0,
+      "max_temp_c": -18.0,
+      "ideal_temp_c": -21.0,
+      "humidity_pct": 80,
+      "shelf_life_ambient_hours": 1,
+      "shelf_life_chilled_days": 240,
+      "perishability": "critical",
+      "storage_class": "frozen",
+      "keywords": [
+        "ice cream",
+        "icecream",
+        "gelato",
+        "frozen food",
+        "frozen veg",
+        "peas",
+        "nuggets",
+        "parotta",
+        "frozen snacks",
+        "ഐസ്ക്രീം",
+        "ഐസ് ക്രീം"
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "id": "thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "name_ml": "തിരുവനന്തപുരം",
+      "district": "Thiruvananthapuram",
+      "lat": 8.5241,
+      "lng": 76.9366,
+      "aliases": [
+        "tvm",
+        "trivandrum",
+        "thiru",
+        "തിരുവനന്തപുരം"
+      ]
+    },
+    {
+      "id": "vizhinjam",
+      "name": "Vizhinjam",
+      "name_ml": "വിഴിഞ്ഞം",
+      "district": "Thiruvananthapuram",
+      "lat": 8.3832,
+      "lng": 76.9936,
+      "aliases": [
+        "vizhinjam",
+        "vizhinjam harbour",
+        "വിഴിഞ്ഞം"
+      ]
+    },
+    {
+      "id": "kollam",
+      "name": "Kollam",
+      "name_ml": "കൊല്ലം",
+      "district": "Kollam",
+      "lat": 8.8932,
+      "lng": 76.6141,
+      "aliases": [
+        "quilon",
+        "klm",
+        "കൊല്ലം"
+      ]
+    },
+    {
+      "id": "neendakara",
+      "name": "Neendakara",
+      "name_ml": "നീണ്ടകര",
+      "district": "Kollam",
+      "lat": 8.9383,
+      "lng": 76.5396,
+      "aliases": [
+        "neendakara",
+        "shakthikulangara",
+        "നീണ്ടകര"
+      ]
+    },
+    {
+      "id": "pathanamthitta",
+      "name": "Pathanamthitta",
+      "name_ml": "പത്തനംതിട്ട",
+      "district": "Pathanamthitta",
+      "lat": 9.2648,
+      "lng": 76.787,
+      "aliases": [
+        "pta",
+        "thiruvalla",
+        "പത്തനംതിട്ട"
+      ]
+    },
+    {
+      "id": "alappuzha",
+      "name": "Alappuzha",
+      "name_ml": "ആലപ്പുഴ",
+      "district": "Alappuzha",
+      "lat": 9.4981,
+      "lng": 76.3388,
+      "aliases": [
+        "alleppey",
+        "alapy",
+        "alp",
+        "ആലപ്പുഴ",
+        "ആലപ്പി"
+      ]
+    },
+    {
+      "id": "cherthala",
+      "name": "Cherthala",
+      "name_ml": "ചേർത്തല",
+      "district": "Alappuzha",
+      "lat": 9.6836,
+      "lng": 76.3372,
+      "aliases": [
+        "cherthala",
+        "shertallai",
+        "ചേർത്തല"
+      ]
+    },
+    {
+      "id": "kayamkulam",
+      "name": "Kayamkulam",
+      "name_ml": "കായംകുളം",
+      "district": "Alappuzha",
+      "lat": 9.1726,
+      "lng": 76.5013,
+      "aliases": [
+        "kayamkulam",
+        "കായംകുളം"
+      ]
+    },
+    {
+      "id": "kottayam",
+      "name": "Kottayam",
+      "name_ml": "കോട്ടയം",
+      "district": "Kottayam",
+      "lat": 9.5916,
+      "lng": 76.5222,
+      "aliases": [
+        "ktm",
+        "pala",
+        "കോട്ടയം"
+      ]
+    },
+    {
+      "id": "munnar",
+      "name": "Munnar",
+      "name_ml": "മൂന്നാർ",
+      "district": "Idukki",
+      "lat": 10.0889,
+      "lng": 77.0595,
+      "aliases": [
+        "munnar",
+        "idukki",
+        "മൂന്നാർ",
+        "ഇടുക്കി"
+      ]
+    },
+    {
+      "id": "thodupuzha",
+      "name": "Thodupuzha",
+      "name_ml": "തൊടുപുഴ",
+      "district": "Idukki",
+      "lat": 9.8959,
+      "lng": 76.7184,
+      "aliases": [
+        "thodupuzha",
+        "തൊടുപുഴ"
+      ]
+    },
+    {
+      "id": "kochi",
+      "name": "Kochi",
+      "name_ml": "കൊച്ചി",
+      "district": "Ernakulam",
+      "lat": 9.9312,
+      "lng": 76.2673,
+      "aliases": [
+        "cochin",
+        "ernakulam",
+        "ekm",
+        "vyttila",
+        "fort kochi",
+        "കൊച്ചി",
+        "എറണാകുളം"
+      ]
+    },
+    {
+      "id": "aluva",
+      "name": "Aluva",
+      "name_ml": "ആലുവ",
+      "district": "Ernakulam",
+      "lat": 10.1004,
+      "lng": 76.357,
+      "aliases": [
+        "aluva",
+        "alwaye",
+        "ആലുവ"
+      ]
+    },
+    {
+      "id": "perumbavoor",
+      "name": "Perumbavoor",
+      "name_ml": "പെരുമ്പാവൂർ",
+      "district": "Ernakulam",
+      "lat": 10.1076,
+      "lng": 76.473,
+      "aliases": [
+        "perumbavoor",
+        "vazhakulam",
+        "muvattupuzha",
+        "പെരുമ്പാവൂർ"
+      ]
+    },
+    {
+      "id": "thrissur",
+      "name": "Thrissur",
+      "name_ml": "തൃശ്ശൂർ",
+      "district": "Thrissur",
+      "lat": 10.5276,
+      "lng": 76.2144,
+      "aliases": [
+        "trichur",
+        "tsr",
+        "തൃശ്ശൂർ",
+        "തൃശൂർ"
+      ]
+    },
+    {
+      "id": "chalakudy",
+      "name": "Chalakudy",
+      "name_ml": "ചാലക്കുടി",
+      "district": "Thrissur",
+      "lat": 10.307,
+      "lng": 76.334,
+      "aliases": [
+        "chalakudy",
+        "angamaly",
+        "ചാലക്കുടി"
+      ]
+    },
+    {
+      "id": "palakkad",
+      "name": "Palakkad",
+      "name_ml": "പാലക്കാട്",
+      "district": "Palakkad",
+      "lat": 10.7867,
+      "lng": 76.6548,
+      "aliases": [
+        "palghat",
+        "pkd",
+        "പാലക്കാട്"
+      ]
+    },
+    {
+      "id": "malappuram",
+      "name": "Malappuram",
+      "name_ml": "മലപ്പുറം",
+      "district": "Malappuram",
+      "lat": 11.051,
+      "lng": 76.0711,
+      "aliases": [
+        "mlp",
+        "manjeri",
+        "tirur",
+        "മലപ്പുറം"
+      ]
+    },
+    {
+      "id": "kozhikode",
+      "name": "Kozhikode",
+      "name_ml": "കോഴിക്കോട്",
+      "district": "Kozhikode",
+      "lat": 11.2588,
+      "lng": 75.7804,
+      "aliases": [
+        "calicut",
+        "kzd",
+        "beypore",
+        "കോഴിക്കോട്",
+        "കാലിക്കറ്റ്"
+      ]
+    },
+    {
+      "id": "kalpetta",
+      "name": "Kalpetta",
+      "name_ml": "കൽപ്പറ്റ",
+      "district": "Wayanad",
+      "lat": 11.6085,
+      "lng": 76.0836,
+      "aliases": [
+        "wayanad",
+        "kalpetta",
+        "sulthan bathery",
+        "വയനാട്",
+        "കൽപ്പറ്റ"
+      ]
+    },
+    {
+      "id": "kannur",
+      "name": "Kannur",
+      "name_ml": "കണ്ണൂർ",
+      "district": "Kannur",
+      "lat": 11.8745,
+      "lng": 75.3704,
+      "aliases": [
+        "cannanore",
+        "knr",
+        "thalassery",
+        "കണ്ണൂർ"
+      ]
+    },
+    {
+      "id": "kasaragod",
+      "name": "Kasaragod",
+      "name_ml": "കാസർഗോഡ്",
+      "district": "Kasaragod",
+      "lat": 12.4996,
+      "lng": 74.9869,
+      "aliases": [
+        "kasargod",
+        "ksd",
+        "kanhangad",
+        "കാസർഗോഡ്",
+        "കാസർകോട്"
+      ]
+    }
+  ],
+  "districts": [
+    "Alappuzha",
+    "Ernakulam",
+    "Idukki",
+    "Kannur",
+    "Kasaragod",
+    "Kollam",
+    "Kottayam",
+    "Kozhikode",
+    "Malappuram",
+    "Palakkad",
+    "Pathanamthitta",
+    "Thiruvananthapuram",
+    "Thrissur",
+    "Wayanad"
+  ],
+  "facilities": [
+    {
+      "code": "CM-ALP-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Punnamada Harbor Chill Hub",
+      "district": "Alappuzha",
+      "town": "Alappuzha",
+      "address": "Fishing Harbour Road, Thumpoly, Alappuzha 688008",
+      "lat": 9.5124,
+      "lng": 76.3228,
+      "operator_name": "Ramesh Nair",
+      "operator_phone": "+91 98470 21401",
+      "operator_email": "ramesh.nair@punnamadachill.in",
+      "reliability_score": 0.96,
+      "rating": 4.8,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,HACCP,MPEDA",
+      "zones": [
+        {
+          "code": "Z-ALP-01A",
+          "name": "Marine Chill Bay A",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.5,
+          "max_temp_c": 2.5,
+          "humidity_pct": 95,
+          "cap": 18.0,
+          "rate": 420,
+          "same_day": 1
+        },
+        {
+          "code": "Z-ALP-01B",
+          "name": "Blast Freeze Cell B",
+          "storage_class": "frozen",
+          "min_temp_c": -23.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 88,
+          "cap": 16.0,
+          "rate": 610,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-ALP-02",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Cherthala Coastal Cold Park",
+      "district": "Alappuzha",
+      "town": "Cherthala",
+      "address": "NH-66 Industrial Estate, Cherthala 688524",
+      "lat": 9.6712,
+      "lng": 76.3291,
+      "operator_name": "Sujatha Menon",
+      "operator_phone": "+91 98470 21402",
+      "operator_email": "sujatha@cherthalacold.in",
+      "reliability_score": 0.93,
+      "rating": 4.6,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,MPEDA",
+      "zones": [
+        {
+          "code": "Z-ALP-02A",
+          "name": "Seafood Ice-Hold 1",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.0,
+          "max_temp_c": 2.0,
+          "humidity_pct": 94,
+          "cap": 16.0,
+          "rate": 390,
+          "same_day": 1
+        },
+        {
+          "code": "Z-ALP-02B",
+          "name": "Produce Cool Room 2",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 2.0,
+          "max_temp_c": 7.0,
+          "humidity_pct": 91,
+          "cap": 20.0,
+          "rate": 310,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-ALP-03",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Kayamkulam FreshLock Vault",
+      "district": "Alappuzha",
+      "town": "Kayamkulam",
+      "address": "KSEB Junction, Kayamkulam 690502",
+      "lat": 9.1815,
+      "lng": 76.498,
+      "operator_name": "Arun Varma",
+      "operator_phone": "+91 98470 21403",
+      "operator_email": "arun@freshlockkerala.in",
+      "reliability_score": 0.89,
+      "rating": 4.4,
+      "backup_power": 1,
+      "has_dock_leveler": 0,
+      "certifications": "FSSAI",
+      "zones": [
+        {
+          "code": "Z-ALP-03A",
+          "name": "Fish Chiller Vault",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.0,
+          "max_temp_c": 3.0,
+          "humidity_pct": 93,
+          "cap": 14.0,
+          "rate": 360,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-EKM-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Willingdon Island ReefHub",
+      "district": "Ernakulam",
+      "town": "Kochi",
+      "address": "Port Trust Cargo Zone, Willingdon Island, Kochi 682003",
+      "lat": 9.9566,
+      "lng": 76.2654,
+      "operator_name": "Joseph Mathew",
+      "operator_phone": "+91 98470 21404",
+      "operator_email": "joseph@reefhubkochi.in",
+      "reliability_score": 0.98,
+      "rating": 4.9,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,HACCP,EU-Export,MPEDA",
+      "zones": [
+        {
+          "code": "Z-EKM-01A",
+          "name": "Export Seafood Bay",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -2.0,
+          "max_temp_c": 2.0,
+          "humidity_pct": 96,
+          "cap": 24.0,
+          "rate": 490,
+          "same_day": 1
+        },
+        {
+          "code": "Z-EKM-01B",
+          "name": "Deep Freeze Block 1",
+          "storage_class": "frozen",
+          "min_temp_c": -25.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 85,
+          "cap": 30.0,
+          "rate": 640,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-EKM-02",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Aluva AgriChill Logistics",
+      "district": "Ernakulam",
+      "town": "Aluva",
+      "address": "Edayar Industrial Area, Aluva 683502",
+      "lat": 10.0951,
+      "lng": 76.3422,
+      "operator_name": "Fathima Beevi",
+      "operator_phone": "+91 98470 21405",
+      "operator_email": "fathima@aluvaagrichill.in",
+      "reliability_score": 0.94,
+      "rating": 4.6,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,ISO-22000",
+      "zones": [
+        {
+          "code": "Z-EKM-02A",
+          "name": "Dairy & Veggie Suite",
+          "storage_class": "chilled_dairy",
+          "min_temp_c": 1.0,
+          "max_temp_c": 5.0,
+          "humidity_pct": 88,
+          "cap": 22.0,
+          "rate": 380,
+          "same_day": 1
+        },
+        {
+          "code": "Z-EKM-02B",
+          "name": "Horticulture Cool Chamber",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 8.0,
+          "max_temp_c": 15.0,
+          "humidity_pct": 86,
+          "cap": 28.0,
+          "rate": 290,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-EKM-03",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Vazhakulam GreenPack Cold",
+      "district": "Ernakulam",
+      "town": "Perumbavoor",
+      "address": "MC Road Corridor, Perumbavoor 683542",
+      "lat": 10.112,
+      "lng": 76.481,
+      "operator_name": "Binu George",
+      "operator_phone": "+91 98470 21406",
+      "operator_email": "binu@greenpack.in",
+      "reliability_score": 0.9,
+      "rating": 4.4,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,GAP",
+      "zones": [
+        {
+          "code": "Z-EKM-03A",
+          "name": "Pineapple & Fruit Room",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 7.0,
+          "max_temp_c": 14.0,
+          "humidity_pct": 88,
+          "cap": 26.0,
+          "rate": 270,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-KLM-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Neendakara CatchGuard Cold",
+      "district": "Kollam",
+      "town": "Neendakara",
+      "address": "Harbour Jetty Lane, Neendakara, Kollam 691582",
+      "lat": 8.9422,
+      "lng": 76.5441,
+      "operator_name": "Suresh Kumar",
+      "operator_phone": "+91 98470 21407",
+      "operator_email": "suresh@catchguard.in",
+      "reliability_score": 0.95,
+      "rating": 4.7,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,MPEDA,HACCP",
+      "zones": [
+        {
+          "code": "Z-KLM-01A",
+          "name": "Harbour Chiller 1",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.5,
+          "max_temp_c": 2.0,
+          "humidity_pct": 95,
+          "cap": 20.0,
+          "rate": 405,
+          "same_day": 1
+        },
+        {
+          "code": "Z-KLM-01B",
+          "name": "IQF Freeze Tunnel",
+          "storage_class": "frozen",
+          "min_temp_c": -24.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 86,
+          "cap": 18.0,
+          "rate": 595,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-KLM-02",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Ashtamudi Cold & Spice",
+      "district": "Kollam",
+      "town": "Kollam",
+      "address": "Chinnakada Logistics Park, Kollam 691001",
+      "lat": 8.8878,
+      "lng": 76.6225,
+      "operator_name": "Meera Pillai",
+      "operator_phone": "+91 98470 21408",
+      "operator_email": "meera@ashtamudicold.in",
+      "reliability_score": 0.88,
+      "rating": 4.3,
+      "backup_power": 1,
+      "has_dock_leveler": 0,
+      "certifications": "FSSAI",
+      "zones": [
+        {
+          "code": "Z-KLM-02A",
+          "name": "Spices & Produce Bay",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 9.0,
+          "max_temp_c": 16.0,
+          "humidity_pct": 64,
+          "cap": 24.0,
+          "rate": 250,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-KTM-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Vembanad Agri Store",
+      "district": "Kottayam",
+      "town": "Kottayam",
+      "address": "Kanjikuzhy Bypass, Kottayam 686004",
+      "lat": 9.5855,
+      "lng": 76.5408,
+      "operator_name": "Thomas Kurian",
+      "operator_phone": "+91 98470 21409",
+      "operator_email": "thomas@vembanadagri.in",
+      "reliability_score": 0.91,
+      "rating": 4.5,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,ISO-22000",
+      "zones": [
+        {
+          "code": "Z-KTM-01A",
+          "name": "Dairy Chiller",
+          "storage_class": "chilled_dairy",
+          "min_temp_c": 1.0,
+          "max_temp_c": 4.5,
+          "humidity_pct": 85,
+          "cap": 15.0,
+          "rate": 350,
+          "same_day": 1
+        },
+        {
+          "code": "Z-KTM-01B",
+          "name": "Nendran Ripening Vault",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 11.0,
+          "max_temp_c": 15.0,
+          "humidity_pct": 90,
+          "cap": 20.0,
+          "rate": 265,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-PTA-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Pamba Valley Cold Depot",
+      "district": "Pathanamthitta",
+      "town": "Pathanamthitta",
+      "address": "Ring Road Yard, Pathanamthitta 689645",
+      "lat": 9.272,
+      "lng": 76.781,
+      "operator_name": "Anitha Rajan",
+      "operator_phone": "+91 98470 21410",
+      "operator_email": "anitha@pambacold.in",
+      "reliability_score": 0.86,
+      "rating": 4.2,
+      "backup_power": 0,
+      "has_dock_leveler": 0,
+      "certifications": "FSSAI",
+      "zones": [
+        {
+          "code": "Z-PTA-01A",
+          "name": "Fresh Greens Room",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 2.0,
+          "max_temp_c": 6.5,
+          "humidity_pct": 92,
+          "cap": 12.0,
+          "rate": 295,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-TVM-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Vizhinjam Maritime Cold",
+      "district": "Thiruvananthapuram",
+      "town": "Vizhinjam",
+      "address": "Breakwater Port Road, Vizhinjam 695521",
+      "lat": 8.389,
+      "lng": 76.989,
+      "operator_name": "Rajanathan Pillai",
+      "operator_phone": "+91 98470 21411",
+      "operator_email": "rajan@vizhinjamcold.in",
+      "reliability_score": 0.96,
+      "rating": 4.8,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,MPEDA,HACCP",
+      "zones": [
+        {
+          "code": "Z-TVM-01A",
+          "name": "Deep-Sea Catch Chill",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.5,
+          "max_temp_c": 2.0,
+          "humidity_pct": 95,
+          "cap": 22.0,
+          "rate": 430,
+          "same_day": 1
+        },
+        {
+          "code": "Z-TVM-01B",
+          "name": "Export Tuna Freeze",
+          "storage_class": "frozen",
+          "min_temp_c": -24.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 88,
+          "cap": 24.0,
+          "rate": 620,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-TVM-02",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Kazhakootam SmartChill",
+      "district": "Thiruvananthapuram",
+      "town": "Thiruvananthapuram",
+      "address": "Technopark Phase II Bypass, TVM 695581",
+      "lat": 8.5562,
+      "lng": 76.881,
+      "operator_name": "Lakshmi S",
+      "operator_phone": "+91 98470 21412",
+      "operator_email": "lakshmi@smartchilltvm.in",
+      "reliability_score": 0.93,
+      "rating": 4.6,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,ISO-22000",
+      "zones": [
+        {
+          "code": "Z-TVM-02A",
+          "name": "Dairy & Flower Suite",
+          "storage_class": "chilled_dairy",
+          "min_temp_c": 1.5,
+          "max_temp_c": 5.0,
+          "humidity_pct": 90,
+          "cap": 16.0,
+          "rate": 365,
+          "same_day": 1
+        },
+        {
+          "code": "Z-TVM-02B",
+          "name": "Multi-Crop Cool Bay",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 8.0,
+          "max_temp_c": 14.0,
+          "humidity_pct": 86,
+          "cap": 18.0,
+          "rate": 285,
+          "same_day": 0
+        }
+      ]
+    },
+    {
+      "code": "CM-IDK-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "HighRange Spice & Veg Vault",
+      "district": "Idukki",
+      "town": "Munnar",
+      "address": "Kochi-Dhanushkodi Highway, Munnar 685612",
+      "lat": 10.081,
+      "lng": 77.064,
+      "operator_name": "Manoj Jacob",
+      "operator_phone": "+91 98470 21413",
+      "operator_email": "manoj@highrangevault.in",
+      "reliability_score": 0.92,
+      "rating": 4.5,
+      "backup_power": 1,
+      "has_dock_leveler": 0,
+      "certifications": "FSSAI,SpicesBoard",
+      "zones": [
+        {
+          "code": "Z-IDK-01A",
+          "name": "Cool Hill Veggies",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 2.0,
+          "max_temp_c": 6.0,
+          "humidity_pct": 92,
+          "cap": 16.0,
+          "rate": 275,
+          "same_day": 1
+        },
+        {
+          "code": "Z-IDK-01B",
+          "name": "Cardamom Low-RH Vault",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 10.0,
+          "max_temp_c": 16.0,
+          "humidity_pct": 60,
+          "cap": 18.0,
+          "rate": 320,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-TSR-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Central Kerala ColdHub",
+      "district": "Thrissur",
+      "town": "Thrissur",
+      "address": "Mannuthy NH-544 Corridor, Thrissur 680651",
+      "lat": 10.5332,
+      "lng": 76.261,
+      "operator_name": "Gopakumar V",
+      "operator_phone": "+91 98470 21414",
+      "operator_email": "gopakumar@centralcoldhub.in",
+      "reliability_score": 0.94,
+      "rating": 4.6,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,ISO-22000",
+      "zones": [
+        {
+          "code": "Z-TSR-01A",
+          "name": "Chilled Produce Hall",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 1.5,
+          "max_temp_c": 5.5,
+          "humidity_pct": 91,
+          "cap": 20.0,
+          "rate": 320,
+          "same_day": 1
+        },
+        {
+          "code": "Z-TSR-01B",
+          "name": "Banana & Mango Room",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 10.0,
+          "max_temp_c": 15.0,
+          "humidity_pct": 89,
+          "cap": 24.0,
+          "rate": 255,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-TSR-02",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Chalakudy River Cold Chain",
+      "district": "Thrissur",
+      "town": "Chalakudy",
+      "address": "Koratty Industrial Zone, Chalakudy 680308",
+      "lat": 10.299,
+      "lng": 76.341,
+      "operator_name": "Deepa Paul",
+      "operator_phone": "+91 98470 21415",
+      "operator_email": "deepa@chalakudycold.in",
+      "reliability_score": 0.9,
+      "rating": 4.4,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI",
+      "zones": [
+        {
+          "code": "Z-TSR-02A",
+          "name": "Chilled Dairy & Meat",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.0,
+          "max_temp_c": 3.0,
+          "humidity_pct": 89,
+          "cap": 15.0,
+          "rate": 395,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-PKD-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Kanjikode Mega Agro Cold",
+      "district": "Palakkad",
+      "town": "Palakkad",
+      "address": "KINFRA Park, Kanjikode, Palakkad 678621",
+      "lat": 10.7892,
+      "lng": 76.742,
+      "operator_name": "Haridas K",
+      "operator_phone": "+91 98470 21416",
+      "operator_email": "haridas@kanjikodecold.in",
+      "reliability_score": 0.92,
+      "rating": 4.5,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,ISO-22000",
+      "zones": [
+        {
+          "code": "Z-PKD-01A",
+          "name": "Vegetable Bulk Chiller",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 2.0,
+          "max_temp_c": 6.5,
+          "humidity_pct": 92,
+          "cap": 28.0,
+          "rate": 265,
+          "same_day": 1
+        },
+        {
+          "code": "Z-PKD-01B",
+          "name": "Frozen Goods Chamber",
+          "storage_class": "frozen",
+          "min_temp_c": -22.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 84,
+          "cap": 20.0,
+          "rate": 560,
+          "same_day": 0
+        }
+      ]
+    },
+    {
+      "code": "CM-MLP-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Malabar FreshGrid Cold",
+      "district": "Malappuram",
+      "town": "Malappuram",
+      "address": "Kakkanchery Food Park, Malappuram 673634",
+      "lat": 11.151,
+      "lng": 75.893,
+      "operator_name": "Noufal P",
+      "operator_phone": "+91 98470 21417",
+      "operator_email": "noufal@freshgridmalabar.in",
+      "reliability_score": 0.91,
+      "rating": 4.5,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,HACCP",
+      "zones": [
+        {
+          "code": "Z-MLP-01A",
+          "name": "Poultry & Dairy Bay",
+          "storage_class": "chilled_dairy",
+          "min_temp_c": 0.5,
+          "max_temp_c": 4.0,
+          "humidity_pct": 88,
+          "cap": 18.0,
+          "rate": 360,
+          "same_day": 1
+        },
+        {
+          "code": "Z-MLP-01B",
+          "name": "Mango & Banana Suite",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 10.0,
+          "max_temp_c": 14.5,
+          "humidity_pct": 89,
+          "cap": 19.0,
+          "rate": 260,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-KZD-01",
+      "owner_email": "owner@coolmatch.in",
+      "name": "Beypore Coastal Reefers",
+      "district": "Kozhikode",
+      "town": "Kozhikode",
+      "address": "Beypore Fishing Harbour, Kozhikode 673015",
+      "lat": 11.167,
+      "lng": 75.805,
+      "operator_name": "Abdulla Kutty",
+      "operator_phone": "+91 98470 21418",
+      "operator_email": "abdulla@beyporereefers.in",
+      "reliability_score": 0.95,
+      "rating": 4.7,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,MPEDA,HACCP",
+      "zones": [
+        {
+          "code": "Z-KZD-01A",
+          "name": "Marine Catch Chill A",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.5,
+          "max_temp_c": 2.0,
+          "humidity_pct": 95,
+          "cap": 21.0,
+          "rate": 410,
+          "same_day": 1
+        },
+        {
+          "code": "Z-KZD-01B",
+          "name": "Blast Freeze Vault B",
+          "storage_class": "frozen",
+          "min_temp_c": -24.0,
+          "max_temp_c": -18.0,
+          "humidity_pct": 87,
+          "cap": 22.0,
+          "rate": 605,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-WYD-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Wayanad MistCool Co-op",
+      "district": "Wayanad",
+      "town": "Kalpetta",
+      "address": "NH-766 Agri Yard, Kalpetta 673121",
+      "lat": 11.6152,
+      "lng": 76.0888,
+      "operator_name": "Sindhu M",
+      "operator_phone": "+91 98470 21419",
+      "operator_email": "sindhu@mistcoolwayanad.in",
+      "reliability_score": 0.89,
+      "rating": 4.4,
+      "backup_power": 1,
+      "has_dock_leveler": 0,
+      "certifications": "FSSAI,Organic",
+      "zones": [
+        {
+          "code": "Z-WYD-01A",
+          "name": "Organic Veg & Flower Bay",
+          "storage_class": "chilled_produce",
+          "min_temp_c": 2.0,
+          "max_temp_c": 6.0,
+          "humidity_pct": 92,
+          "cap": 15.0,
+          "rate": 280,
+          "same_day": 1
+        },
+        {
+          "code": "Z-WYD-01B",
+          "name": "Pepper & Coffee Coolroom",
+          "storage_class": "cool_horticulture",
+          "min_temp_c": 10.0,
+          "max_temp_c": 16.0,
+          "humidity_pct": 63,
+          "cap": 20.0,
+          "rate": 240,
+          "same_day": 1
+        }
+      ]
+    },
+    {
+      "code": "CM-KNR-01",
+      "owner_email": "dual@coolmatch.in",
+      "name": "Azhikkal North Sea Cold",
+      "district": "Kannur",
+      "town": "Kannur",
+      "address": "Azhikkal Port Approach Rd, Kannur 670009",
+      "lat": 11.942,
+      "lng": 75.318,
+      "operator_name": "Prakashan C",
+      "operator_phone": "+91 98470 21420",
+      "operator_email": "prakash@northseacold.in",
+      "reliability_score": 0.9,
+      "rating": 4.4,
+      "backup_power": 1,
+      "has_dock_leveler": 1,
+      "certifications": "FSSAI,MPEDA",
+      "zones": [
+        {
+          "code": "Z-KNR-01A",
+          "name": "Coastal Seafood Chill",
+          "storage_class": "chilled_seafood",
+          "min_temp_c": -1.0,
+          "max_temp_c": 2.5,
+          "humidity_pct": 94,
+          "cap": 16.0,
+          "rate": 385,
+          "same_day": 1
+        }
+      ]
+    }
+  ]
+}

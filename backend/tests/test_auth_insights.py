@@ -31,9 +31,10 @@ def test_demo_login_and_wrong_password(client: TestClient) -> None:
 
 def test_register_and_duplicate_email_409(client: TestClient) -> None:
     payload = {
+        "full_name": "Meera Nair",
         "email": "newfarmer@kerala.in",
-        "password": "secret-pass",
-        "name": "Meera Nair",
+        "password": "Strong@Password1",
+        "confirm_password": "Strong@Password1",
         "phone": "+91 98470 55555",
         "role": "farmer",
         "district": "Kottayam",
@@ -41,6 +42,8 @@ def test_register_and_duplicate_email_409(client: TestClient) -> None:
     r1 = client.post("/api/auth/register", json=payload)
     assert r1.status_code == 201, r1.text
     assert r1.json()["user"]["email"] == "newfarmer@kerala.in"
+    assert r1.json()["user"]["is_verified"] is False
+    assert r1.json()["user"]["user_id"].startswith("usr-")
 
     r2 = client.post("/api/auth/register", json=payload)
     assert r2.status_code == 409

@@ -22,9 +22,9 @@ interface BookingsPanelProps {
   actionError: string | null;
   actionSuccess: string | null;
   onRefresh: () => void;
-  onAccept: (id: number) => void;
-  onReject: (id: number) => void;
-  onCancel: (id: number) => void;
+  onAccept: (id: string | number) => void;
+  onReject: (id: string | number) => void;
+  onCancel: (id: string | number) => void;
   onOpenAuth: () => void;
 }
 
@@ -57,17 +57,15 @@ export const BookingsPanel: React.FC<BookingsPanelProps> = ({
           <ClipboardList className="mx-auto h-10 w-10 text-teal-600" />
           <h2 className="mt-3 text-lg font-extrabold text-slate-900">Sign in to manage bookings</h2>
           <p className="mt-1.5 text-sm text-slate-600">
-            Use demo accounts <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">farmer@coolmatch.in</code>,{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">owner@coolmatch.in</code>, or{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">dual@coolmatch.in</code> (password{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">demo</code>).
+            Sign in with Google to view your pending requests, accept or cancel bookings atomically,
+            and unlock direct operator contacts.
           </p>
           <button
             type="button"
             onClick={onOpenAuth}
             className="mt-5 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
           >
-            {t(lang, 'signIn')}
+            Sign in with Google
           </button>
         </div>
       </div>

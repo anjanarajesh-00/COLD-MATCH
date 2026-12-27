@@ -467,20 +467,20 @@ def seed_db(db_path: Path | None = None, *, base_date: date | None = None) -> No
 
         demo_pw_hash = hash_password("demo")
         demo_users = [
-            ("farmer@coolmatch.in", demo_pw_hash, "Kavya Krishnan", "+91 94460 11223", "farmer", "Alappuzha"),
-            ("owner@coolmatch.in", demo_pw_hash, "Ramesh Nair", "+91 98470 21401", "owner", "Alappuzha"),
-            ("dual@coolmatch.in", demo_pw_hash, "Arun Varma", "+91 98470 21403", "dual", "Ernakulam"),
+            ("usr-demo-farmer", "farmer@coolmatch.in", demo_pw_hash, "Kavya Krishnan", "+91 94460 11223", "farmer", "Alappuzha"),
+            ("usr-demo-owner", "owner@coolmatch.in", demo_pw_hash, "Ramesh Nair", "+91 98470 21401", "owner", "Alappuzha"),
+            ("usr-demo-dual", "dual@coolmatch.in", demo_pw_hash, "Arun Varma", "+91 98470 21403", "dual", "Ernakulam"),
         ]
 
         with atomic_transaction(conn):
             user_ids: dict[str, int] = {}
-            for email, pw_hash, name, phone, role, district in demo_users:
+            for uid_str, email, pw_hash, name, phone, role, district in demo_users:
                 cur = conn.execute(
                     """
-                    INSERT INTO users (email, password_hash, name, phone, role, district, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO users (user_id, full_name, name, email, password_hash, phone, role, district, is_verified, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
                     """,
-                    (email, pw_hash, name, phone, role, district, now_iso),
+                    (uid_str, name, name, email, pw_hash, phone, role, district, now_iso, now_iso),
                 )
                 user_ids[email] = int(cur.lastrowid)
 

@@ -1,4 +1,4 @@
-"""SQLite WAL-mode database helpers with thread-safe connections and BEGIN IMMEDIATE transactions."""
+"""SQLite WAL-mode database helpers with thread-safe connections, auth tokens, sessions, and BEGIN IMMEDIATE transactions."""
 
 from __future__ import annotations
 
@@ -12,13 +12,42 @@ from app.core.config import get_settings
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL UNIQUE,
+    full_name TEXT NOT NULL,
+    name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE COLLATE NOCASE,
     password_hash TEXT NOT NULL,
-    name TEXT NOT NULL,
     phone TEXT NOT NULL DEFAULT '',
     role TEXT NOT NULL CHECK (role IN ('farmer', 'owner', 'dual')),
     district TEXT NOT NULL DEFAULT 'Alappuzha',
-    created_at TEXT NOT NULL
+    is_verified INTEGER NOT NULL DEFAULT 0 CHECK (is_verified IN (0, 1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS auth_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    purpose TEXT NOT NULL CHECK (purpose IN ('verify_email', 'reset_password')),
+    token_hash TEXT NOT NULL UNIQUE,
+    otp_hash TEXT,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL UNIQUE,
+    token_hash TEXT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    created_at TEXT NOT NULL,
+    user_agent TEXT NOT NULL DEFAULT '',
+    ip_address TEXT NOT NULL DEFAULT '',
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS facilities (
@@ -94,6 +123,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     FOREIGN KEY (zone_id) REFERENCES zones (id) ON DELETE CASCADE
 );
 
+CREATE INDEX IF NOT EXISTS idx_auth_tokens_user ON auth_tokens (user_id, purpose);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id, revoked_at);
 CREATE INDEX IF NOT EXISTS idx_daily_capacity_date ON daily_capacity (date);
 CREATE INDEX IF NOT EXISTS idx_bookings_farmer ON bookings (farmer_id, status);
 CREATE INDEX IF NOT EXISTS idx_bookings_facility ON bookings (facility_id, status);
@@ -104,7 +135,6 @@ CREATE INDEX IF NOT EXISTS idx_bookings_zone_dates ON bookings (zone_id, start_d
 def _connect(db_path: Path | None = None) -> sqlite3.Connection:
     path = db_path or get_settings().db_path
     path.parent.mkdir(parents=True, exist_ok=True)
-    #isolation_level=None gives explicit control over BEGIN / BEGIN IMMEDIATE / COMMIT / ROLLBACK
     conn = sqlite3.connect(
         str(path),
         timeout=15.0,

@@ -1,10 +1,11 @@
 export type Lang = 'en' | 'ml';
 export type Urgency = 'normal' | 'high' | 'emergency';
 export type UserRole = 'farmer' | 'owner' | 'dual';
-export type ActiveTab = 'search' | 'bookings' | 'owner';
+export type ActiveTab = 'home' | 'search' | 'bookings' | 'owner';
 
 export interface User {
-  id: number;
+  id: string | number;
+  uid?: string;
   email: string;
   name: string;
   phone: string;
@@ -231,9 +232,9 @@ export interface MapFacility {
 }
 
 export interface Booking {
-  id: number;
+  id: string | number;
   booking_ref: string;
-  farmer_id: number;
+  farmer_id: string | number;
   farmer_name: string;
   farmer_email: string;
   farmer_phone: string;

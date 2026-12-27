@@ -10,28 +10,7 @@ import type {
   Urgency,
   User,
 } from './types';
-
-const TOKEN_KEY = 'coolmatch_v2_token';
-
-export function getStoredToken(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function setStoredToken(token: string | null): void {
-  try {
-    if (token) {
-      localStorage.setItem(TOKEN_KEY, token);
-    } else {
-      localStorage.removeItem(TOKEN_KEY);
-    }
-  } catch {
-    // ignore storage errors
-  }
-}
+import { getFreshIdToken } from './firebase';
 
 export class ApiError extends Error {
   status: number;
@@ -42,7 +21,7 @@ export class ApiError extends Error {
 }
 
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const token = getStoredToken();
+  const token = await getFreshIdToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...((options.headers as Record<string, string>) || {}),
@@ -61,7 +40,7 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
 }
 
 export const api = {
-  health: () => apiFetch<{ status: string; database_mode: string; counts: Record<string, number> }>('/api/health'),
+  health: () => apiFetch<{ status: string; counts: Record<string, number> }>('/api/health'),
 
   getCatalog: () =>
     apiFetch<{ commodities: CommodityProfile[]; towns: Town[]; districts: string[] }>('/api/catalog'),
@@ -97,37 +76,9 @@ export const api = {
       intent: string;
       suggestions?: string[];
       parsed?: ParseResponse;
-      bookings?: Array<{
-        booking_ref: string;
-        facility_name: string;
-        commodity_label: string;
-        quantity_tonnes: number;
-        start_date: string;
-        duration_days: number;
-        status: string;
-      }>;
     }>('/api/assistant/chat', {
       method: 'POST',
       body: JSON.stringify({ message }),
-    }),
-
-  login: (email: string, password: string) =>
-    apiFetch<{ access_token: string; token_type: string; user: User }>('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    }),
-
-  register: (payload: {
-    email: string;
-    password: string;
-    name: string;
-    phone: string;
-    role: 'farmer' | 'owner' | 'dual';
-    district: string;
-  }) =>
-    apiFetch<{ access_token: string; token_type: string; user: User }>('/api/auth/register', {
-      method: 'POST',
-      body: JSON.stringify(payload),
     }),
 
   me: () => apiFetch<{ user: User }>('/api/auth/me'),
@@ -166,17 +117,17 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  acceptBooking: (id: number) =>
+  acceptBooking: (id: string | number) =>
     apiFetch<{ booking: Booking; capacity_locked: boolean; message: string }>(`/api/bookings/${id}/accept`, {
       method: 'POST',
     }),
 
-  rejectBooking: (id: number) =>
+  rejectBooking: (id: string | number) =>
     apiFetch<{ booking: Booking }>(`/api/bookings/${id}/reject`, {
       method: 'POST',
     }),
 
-  cancelBooking: (id: number) =>
+  cancelBooking: (id: string | number) =>
     apiFetch<{ booking: Booking; capacity_restored: boolean; message: string }>(`/api/bookings/${id}/cancel`, {
       method: 'POST',
     }),

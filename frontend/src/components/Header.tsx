@@ -3,6 +3,7 @@ import {
   Building2,
   ClipboardList,
   Globe,
+  Home,
   LogIn,
   LogOut,
   Search,
@@ -45,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           id="brand-home-btn"
           type="button"
-          onClick={() => onSelectTab('search')}
+          onClick={() => onSelectTab('home')}
           className="flex items-center gap-2.5 text-left group"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-700 to-cyan-600 text-white shadow-sm shadow-teal-900/20 transition group-hover:scale-105">
@@ -68,6 +69,19 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Primary nav */}
         <nav className="flex items-center gap-1 rounded-xl bg-slate-100/90 p-1 border border-slate-200/70">
+          <button
+            id="nav-home"
+            type="button"
+            onClick={() => onSelectTab('home')}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
+              activeTab === 'home'
+                ? 'bg-white text-teal-800 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Home className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">{t(lang, 'navHome')}</span>
+          </button>
           <button
             id="nav-search"
             type="button"

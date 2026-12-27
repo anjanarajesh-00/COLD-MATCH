@@ -14,8 +14,11 @@ import type {
   Urgency,
   User,
 } from './types';
-import { ApiError, api, getStoredToken, setStoredToken } from './api';
+import { onAuthStateChanged } from 'firebase/auth';
+import { ApiError, api } from './api';
+import { auth, signInWithGoogle, signOutUser } from './firebase';
 import { Header } from './components/Header';
+import { HomePage } from './components/HomePage';
 import { HeroSearch } from './components/HeroSearch';
 import { ResultsPanel } from './components/ResultsPanel';
 import { KeralaMap } from './components/KeralaMap';
@@ -35,9 +38,9 @@ function todayIso(): string {
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
-  const [activeTab, setActiveTab] = useState<ActiveTab>('search');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
 
-  // Auth
+  // Auth (Firebase Google Sign-In)
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [rankingOpen, setRankingOpen] = useState(false);
@@ -147,7 +150,7 @@ export function App() {
   );
 
   const loadBookings = useCallback(async () => {
-    if (!getStoredToken()) {
+    if (!auth.currentUser) {
       setBookings([]);
       return;
     }
@@ -155,18 +158,15 @@ export function App() {
     try {
       const res = await api.listBookings();
       setBookings(res.bookings);
-    } catch (err: any) {
-      if (err instanceof ApiError && err.status === 401) {
-        setStoredToken(null);
-        setUser(null);
-      }
+    } catch {
+      setBookings([]);
     } finally {
       setBookingsLoading(false);
     }
   }, []);
 
   const loadInsights = useCallback(async () => {
-    if (!getStoredToken()) {
+    if (!auth.currentUser) {
       setInsights(null);
       return;
     }
@@ -181,7 +181,35 @@ export function App() {
     }
   }, []);
 
-  // Bootstrap app
+  // Track Firebase Google Sign-In state
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        setUser(null);
+        setBookings([]);
+        setInsights(null);
+        return;
+      }
+      try {
+        const me = await api.me();
+        setUser(me.user);
+      } catch {
+        setUser({
+          id: fbUser.uid,
+          uid: fbUser.uid,
+          email: fbUser.email || '',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
+          phone: '',
+          role: 'dual',
+          district: 'Alappuzha',
+          created_at: new Date().toISOString(),
+        });
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  // Bootstrap public catalog & initial match immediately (no login wall)
   useEffect(() => {
     const init = async () => {
       try {
@@ -190,14 +218,6 @@ export function App() {
         setTowns(cat.towns);
       } catch (err) {
         console.error('Catalog error', err);
-      }
-      if (getStoredToken()) {
-        try {
-          const me = await api.me();
-          setUser(me.user);
-        } catch {
-          setStoredToken(null);
-        }
       }
       await runMatch({
         commodity: 'fish',
@@ -214,16 +234,23 @@ export function App() {
   useEffect(() => {
     if (user) {
       loadBookings();
-      if (user.role === 'owner' || user.role === 'dual') {
-        loadInsights();
-      } else {
-        setInsights(null);
-      }
+      loadInsights();
     } else {
       setBookings([]);
       setInsights(null);
     }
   }, [user, loadBookings, loadInsights]);
+
+  const ensureSignedIn = async (): Promise<boolean> => {
+    if (auth.currentUser) return true;
+    try {
+      await signInWithGoogle();
+      return true;
+    } catch {
+      setAuthOpen(true);
+      return false;
+    }
+  };
 
   const handleUrgencyChange = (nextUrgency: Urgency) => {
     setUrgency(nextUrgency);
@@ -237,12 +264,8 @@ export function App() {
     });
   };
 
-  const handleBookMatch = (m: MatchResult) => {
-    if (!user) {
-      setAuthOpen(true);
-      showToast('err', 'Please sign in first to submit a booking request.');
-      return;
-    }
+  const handleBookMatch = async (m: MatchResult) => {
+    if (!(await ensureSignedIn())) return;
     setBookingModalError(null);
     setBookingDraft({
       facility_id: m.facility_id,
@@ -264,12 +287,8 @@ export function App() {
     });
   };
 
-  const handleBookRescueLeg = (leg: RescueLeg) => {
-    if (!user) {
-      setAuthOpen(true);
-      showToast('err', 'Please sign in first to book a Rescue Match leg.');
-      return;
-    }
+  const handleBookRescueLeg = async (leg: RescueLeg) => {
+    if (!(await ensureSignedIn())) return;
     setBookingModalError(null);
     setBookingDraft({
       facility_id: leg.facility_id,
@@ -293,11 +312,7 @@ export function App() {
 
   const handleBookAllRescue = async () => {
     if (!matchData?.rescue_match) return;
-    if (!user) {
-      setAuthOpen(true);
-      showToast('err', 'Please sign in to submit linked Rescue Match bookings.');
-      return;
-    }
+    if (!(await ensureSignedIn())) return;
     setBookingBusy(true);
     try {
       const res = await api.createRescueBatch({
@@ -349,7 +364,7 @@ export function App() {
     }
   };
 
-  const handleAcceptBooking = async (id: number) => {
+  const handleAcceptBooking = async (id: string | number) => {
     setBookingActionError(null);
     setBookingActionSuccess(null);
     try {
@@ -361,7 +376,7 @@ export function App() {
     }
   };
 
-  const handleRejectBooking = async (id: number) => {
+  const handleRejectBooking = async (id: string | number) => {
     setBookingActionError(null);
     setBookingActionSuccess(null);
     try {
@@ -373,7 +388,7 @@ export function App() {
     }
   };
 
-  const handleCancelBooking = async (id: number) => {
+  const handleCancelBooking = async (id: string | number) => {
     setBookingActionError(null);
     setBookingActionSuccess(null);
     try {
@@ -408,8 +423,8 @@ export function App() {
         user={user}
         pendingCount={pendingCount}
         onOpenAuth={() => setAuthOpen(true)}
-        onLogout={() => {
-          setStoredToken(null);
+        onLogout={async () => {
+          await signOutUser();
           setUser(null);
           setActiveTab('search');
           showToast('ok', 'Signed out.');
@@ -431,6 +446,25 @@ export function App() {
       )}
 
       <main className="flex-1">
+        {activeTab === 'home' && (
+          <HomePage
+            lang={lang}
+            onOpenSearch={(preset) => {
+              setActiveTab('search');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (preset) {
+                setSmartQuery(preset);
+                runSmartSearch(preset);
+              }
+            }}
+            onOpenOwner={() => {
+              setActiveTab('owner');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenRanking={() => setRankingOpen(true)}
+          />
+        )}
+
         {activeTab === 'search' && (
           <>
             <HeroSearch
@@ -525,7 +559,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white px-4 py-4 text-center text-[11px] text-slate-500">
-        CoolMatch Kerala v2 · Explainable cold-storage matching with synthetic Kerala demo data · Operator contacts masked until booking acceptance.
+        CoolMatch Kerala · Explainable cold-storage matching for Kerala fisheries & horticulture · Operator contacts masked until booking acceptance.
       </footer>
 
       <BookingModal
@@ -538,9 +572,8 @@ export function App() {
       <AuthModal
         open={authOpen}
         onClose={() => setAuthOpen(false)}
-        onAuthenticated={(u) => {
-          setUser(u);
-          showToast('ok', `Signed in as ${u.name} (${u.role}).`);
+        onSignedIn={() => {
+          showToast('ok', 'Signed in with Google.');
         }}
       />
       <RankingModal open={rankingOpen} onClose={() => setRankingOpen(false)} />

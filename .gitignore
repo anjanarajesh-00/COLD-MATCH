@@ -21,6 +21,9 @@ backend/data/*.db*
 node_modules/
 frontend/node_modules/
 frontend/dist/
+auth-ui/node_modules/
+auth-ui/dist/
+/dist/
 *.tsbuildinfo
 *.log
 npm-debug.log*

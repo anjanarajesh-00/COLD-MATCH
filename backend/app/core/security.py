@@ -1,170 +1,203 @@
-"""Salted scrypt password hashing and HMAC-SHA256 bearer tokens."""
+"""bcrypt password hashing, SHA-256 token/OTP digests, revocable DB sessions, and sliding-window rate limiting."""
 
 from __future__ import annotations
 
-import base64
 import hashlib
 import hmac
-import json
+import re
 import secrets
+import threading
 import time
+from collections import defaultdict, deque
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import bcrypt
 from fastapi import Depends, HTTPException, Request, status
 
 from app.core.config import get_settings
 
-SCRYPT_DKLEN = 32
-SCRYPT_MAXMEM = 64 * 1024 * 1024  # 64 MiB safety cap for OpenSSL scrypt
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 
 
-def _b64url_encode(raw: bytes) -> str:
-    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+def validate_email_format(email: str) -> str:
+    clean = (email or "").strip().lower()
+    if not clean or len(clean) > 160 or not EMAIL_RE.match(clean):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please enter a valid email address.",
+        )
+    return clean
 
 
-def _b64url_decode(data: str) -> bytes:
-    padding = "=" * (-len(data) % 4)
-    return base64.urlsafe_b64decode(data + padding)
+def validate_password_strength(password: str) -> None:
+    if len(password) < 8:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be at least 8 characters long.",
+        )
+    if not re.search(r"[A-Z]", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must include at least one uppercase letter.",
+        )
+    if not re.search(r"[a-z]", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must include at least one lowercase letter.",
+        )
+    if not re.search(r"\d", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must include at least one number.",
+        )
+    if not re.search(r"[^A-Za-z0-9]", password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must include at least one special character.",
+        )
 
 
 def hash_password(password: str) -> str:
-    """Hash a password with salted scrypt in a portable encoded format."""
-    settings = get_settings()
-    n = settings.scrypt_n
-    r = settings.scrypt_r
-    p = settings.scrypt_p
-    salt = secrets.token_bytes(16)
-    derived = hashlib.scrypt(
-        password.encode("utf-8"),
-        salt=salt,
-        n=n,
-        r=r,
-        p=p,
-        maxmem=SCRYPT_MAXMEM,
-        dklen=SCRYPT_DKLEN,
-    )
-    return f"scrypt${n}${r}${p}${_b64url_encode(salt)}${_b64url_encode(derived)}"
+    """Hash a password using bcrypt (never store plaintext)."""
+    rounds = max(4, min(14, get_settings().bcrypt_rounds))
+    salt = bcrypt.gensalt(rounds=rounds)
+    return bcrypt.hashpw(password.encode("utf-8"), salt).decode("utf-8")
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
-    """Constant-time verification of a password against a stored scrypt hash."""
+    """Verify a password against a stored bcrypt hash in constant time."""
+    if not password or not stored_hash or not stored_hash.startswith("$2"):
+        return False
     try:
-        scheme, n_s, r_s, p_s, salt_b64, expected_b64 = stored_hash.split("$")
-        if scheme != "scrypt":
-            return False
-        n, r, p = int(n_s), int(r_s), int(p_s)
-        salt = _b64url_decode(salt_b64)
-        expected = _b64url_decode(expected_b64)
+        return bcrypt.checkpw(password.encode("utf-8"), stored_hash.encode("utf-8"))
     except (ValueError, TypeError):
         return False
 
-    derived = hashlib.scrypt(
-        password.encode("utf-8"),
-        salt=salt,
-        n=n,
-        r=r,
-        p=p,
-        maxmem=SCRYPT_MAXMEM,
-        dklen=len(expected),
-    )
-    return hmac.compare_digest(derived, expected)
+
+def hash_opaque_value(raw: str) -> str:
+    """Compute a keyed SHA-256 hex digest for storing tokens, OTPs, and session IDs."""
+    key = get_settings().secret_key.encode("utf-8")
+    return hmac.new(key, raw.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
-def create_access_token(
+def generate_opaque_token(nbytes: int = 32) -> str:
+    return secrets.token_urlsafe(nbytes)
+
+
+def generate_otp(digits: int = 6) -> str:
+    return f"{secrets.randbelow(10 ** digits):0{digits}d}"
+
+
+def constant_time_equals(a: str, b: str) -> bool:
+    return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
+
+
+# ---------- Sliding-Window In-Memory Rate Limiter ----------
+class SlidingWindowRateLimiter:
+    def __init__(self) -> None:
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def check(self, key: str, *, limit: int, window_seconds: int) -> None:
+        if not get_settings().rate_limit_enabled:
+            return
+        now = time.monotonic()
+        cutoff = now - window_seconds
+        with self._lock:
+            bucket = self._hits[key]
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= limit:
+                retry_after = max(1, int(window_seconds - (now - bucket[0])))
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail=f"Too many attempts. Please wait {retry_after}s and try again.",
+                    headers={"Retry-After": str(retry_after)},
+                )
+            bucket.append(now)
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+
+
+rate_limiter = SlidingWindowRateLimiter()
+
+
+def enforce_rate_limit(request: Request, bucket_name: str, *, limit: int, window_seconds: int) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    rate_limiter.check(f"{bucket_name}:{client_ip}", limit=limit, window_seconds=window_seconds)
+
+
+# ---------- Server-Side Revocable Sessions ----------
+def create_session(
+    conn: Any,
     *,
     user_id: int,
-    email: str,
-    role: str,
-    name: str,
-    ttl_seconds: int | None = None,
-) -> str:
-    """Create a signed HMAC-SHA256 bearer token (JWT-like compact format)."""
+    user_agent: str = "",
+    ip_address: str = "",
+) -> tuple[str, str, str]:
+    """Create a persistent revocable session row and return (raw_token, session_id, expires_iso)."""
     settings = get_settings()
-    now = int(time.time())
-    exp = now + (ttl_seconds if ttl_seconds is not None else settings.token_ttl_seconds)
-    header = {"alg": "HS256", "typ": "CMT"}
-    payload = {
-        "sub": user_id,
-        "email": email,
-        "role": role,
-        "name": name,
-        "iat": now,
-        "exp": exp,
-    }
-    signing_input = (
-        f"{_b64url_encode(json.dumps(header, separators=(',', ':')).encode('utf-8'))}"
-        f".{_b64url_encode(json.dumps(payload, separators=(',', ':')).encode('utf-8'))}"
+    raw_token = generate_opaque_token(32)
+    session_id = secrets.token_hex(16)
+    token_hash = hash_opaque_value(raw_token)
+    now = datetime.now(timezone.utc)
+    expires = now + timedelta(seconds=settings.session_ttl_seconds)
+    conn.execute(
+        """
+        INSERT INTO sessions (session_id, token_hash, user_id, expires_at, revoked_at, created_at, user_agent, ip_address)
+        VALUES (?, ?, ?, ?, NULL, ?, ?, ?)
+        """,
+        (session_id, token_hash, user_id, expires.isoformat(), now.isoformat(), user_agent[:200], ip_address[:64]),
     )
-    sig = hmac.new(
-        settings.secret_key.encode("utf-8"),
-        signing_input.encode("ascii"),
-        hashlib.sha256,
-    ).digest()
-    return f"{signing_input}.{_b64url_encode(sig)}"
+    return raw_token, session_id, expires.isoformat()
 
 
-def decode_access_token(token: str) -> dict[str, Any]:
-    """Validate token signature and expiration and return decoded claims."""
-    settings = get_settings()
-    parts = token.split(".")
-    if len(parts) != 3:
-        raise ValueError("Malformed token")
-    header_b64, payload_b64, sig_b64 = parts
-    signing_input = f"{header_b64}.{payload_b64}"
-    expected_sig = hmac.new(
-        settings.secret_key.encode("utf-8"),
-        signing_input.encode("ascii"),
-        hashlib.sha256,
-    ).digest()
-    try:
-        actual_sig = _b64url_decode(sig_b64)
-    except Exception as exc:
-        raise ValueError("Invalid token signature encoding") from exc
-    if not hmac.compare_digest(expected_sig, actual_sig):
-        raise ValueError("Invalid token signature")
-
-    payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
-    if int(payload.get("exp", 0)) < int(time.time()):
-        raise ValueError("Token expired")
-    return payload
-
-
-def extract_bearer_token(request: Request) -> str | None:
+def extract_session_token(request: Request) -> str | None:
+    """Read session token from Authorization Bearer header or HttpOnly session cookie."""
     auth_header = request.headers.get("Authorization")
-    if not auth_header:
-        return None
-    parts = auth_header.split(" ", 1)
-    if len(parts) != 2 or parts[0].lower() != "bearer":
-        return None
-    return parts[1].strip() or None
+    if auth_header:
+        parts = auth_header.split(" ", 1)
+        if len(parts) == 2 and parts[0].lower() == "bearer":
+            tok = parts[1].strip()
+            if tok:
+                return tok
+    cookie_tok = request.cookies.get(get_settings().cookie_name)
+    return cookie_tok.strip() if cookie_tok else None
 
 
 def get_optional_user(request: Request) -> dict[str, Any] | None:
-    """Return authenticated user dict or None if no/anonymous header."""
+    """Look up an active, non-expired, non-revoked session from DB."""
     from app.db.database import get_db
 
-    token = extract_bearer_token(request)
-    if not token:
+    raw_token = extract_session_token(request)
+    if not raw_token:
         return None
-    try:
-        claims = decode_access_token(token)
-        user_id = int(claims["sub"])
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or expired authentication token.",
-        )
+    token_hash = hash_opaque_value(raw_token)
+    now_iso = datetime.now(timezone.utc).isoformat()
 
     with get_db() as conn:
         row = conn.execute(
-            "SELECT id, email, name, phone, role, district, created_at FROM users WHERE id = ?",
-            (user_id,),
+            """
+            SELECT
+                u.id, u.user_id, u.email, u.full_name, u.name, u.phone,
+                u.role, u.district, u.is_verified, u.created_at, u.updated_at,
+                s.session_id, s.expires_at, s.revoked_at
+            FROM sessions s
+            JOIN users u ON u.id = s.user_id
+            WHERE s.token_hash = ?
+            """,
+            (token_hash,),
         ).fetchone()
-    if not row:
+
+    if not row or row["revoked_at"] is not None or row["expires_at"] <= now_iso:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Account not found.",
+            detail="Invalid, expired, or revoked session. Please sign in again.",
         )
+
     return dict(row)
 
 

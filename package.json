@@ -1,0 +1,17 @@
+{
+  "name": "coolmatch-kerala-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix frontend run build && rm -rf dist && cp -r frontend/dist dist",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

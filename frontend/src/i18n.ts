@@ -12,6 +12,7 @@ export const URGENCY_WEIGHTS: Record<
 export const STRINGS: Record<Lang, Record<string, string>> = {
   en: {
     brandSub: 'Kerala Cold-Chain Network',
+    navHome: 'Home',
     navSearch: 'Find Storage',
     navBookings: 'Bookings',
     navOwner: 'Operator Console',
@@ -58,6 +59,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
   },
   ml: {
     brandSub: 'കേരള കോൾഡ്-ചെയിൻ ശൃംഖല',
+    navHome: 'ഹോം',
     navSearch: 'സംഭരണം കണ്ടെത്തുക',
     navBookings: 'ബുക്കിംഗുകൾ',
     navOwner: 'ഓപ്പറേറ്റർ കൺസോൾ',

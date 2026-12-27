@@ -75,17 +75,15 @@ export const OwnerConsole: React.FC<OwnerConsoleProps> = ({
           <Building2 className="mx-auto h-10 w-10 text-teal-600" />
           <h2 className="mt-3 text-lg font-extrabold text-slate-900">Operator access required</h2>
           <p className="mt-1.5 text-sm text-slate-600">
-            Sign in with <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">owner@coolmatch.in</code> or{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">dual@coolmatch.in</code> (password{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">demo</code>) to view the 14-day idle heatstrip
-            and bulk capacity editor.
+            Sign in with Google to monitor the 14-day idle capacity heatstrip and update daily availability
+            across chambers.
           </p>
           <button
             type="button"
             onClick={onOpenAuth}
             className="mt-5 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
           >
-            {t(lang, 'signIn')}
+            Sign in with Google
           </button>
         </div>
       </div>
@@ -195,7 +193,7 @@ export const OwnerConsole: React.FC<OwnerConsoleProps> = ({
             <h3 className="text-sm font-bold text-slate-900">{t(lang, 'bulkEditor')}</h3>
           </div>
           <span className="text-[11px] text-slate-500">
-            Update up to 30 rolling days atomically in SQLite WAL
+            Update up to 30 rolling days atomically
           </span>
         </div>
 
