@@ -1,0 +1,117 @@
+import type { Lang, Urgency } from './types';
+
+export const URGENCY_WEIGHTS: Record<
+  Urgency,
+  { temp_fit: number; distance: number; price: number; reliability: number; bonus: boolean }
+> = {
+  normal: { temp_fit: 40, distance: 30, price: 20, reliability: 10, bonus: false },
+  high: { temp_fit: 50, distance: 25, price: 15, reliability: 10, bonus: false },
+  emergency: { temp_fit: 60, distance: 20, price: 10, reliability: 10, bonus: true },
+};
+
+export const STRINGS: Record<Lang, Record<string, string>> = {
+  en: {
+    brandSub: 'Kerala Cold-Chain Network',
+    navSearch: 'Find Storage',
+    navBookings: 'Bookings',
+    navOwner: 'Operator Console',
+    rankingBtn: 'Scoring Model',
+    signIn: 'Sign In',
+    signOut: 'Sign Out',
+    heroTitle: 'Match perishable harvests to verified cold storage across Kerala',
+    heroDesc:
+      'Search in English, Malayalam, or Manglish. Every ranking shows its thermal, distance, price, and reliability math — and operator contacts stay masked until accepted.',
+    smartPlaceholder: 'Try "5t fish Alappuzha", "50t fish Alappuzha urgent", or "ആലപ്പുഴയിൽ 5 ടൺ മീൻ"',
+    searchBtn: 'Match Chambers',
+    parsing: 'Parsing…',
+    matching: 'Matching…',
+    voiceTip: 'Voice input (EN/ML)',
+    commodity: 'Commodity',
+    tonnes: 'Load (tonnes)',
+    location: 'Origin Town',
+    startDate: 'Start Date',
+    duration: 'Duration (days)',
+    urgency: 'Urgency Mode',
+    normal: 'Normal',
+    high: 'High',
+    emergency: 'Emergency',
+    tempFit: 'Thermal Fit',
+    distance: 'Distance',
+    price: 'Price',
+    reliability: 'Reliability',
+    sameDayBonus: '0.9× same-day penalty bonus active',
+    scoreBreakdown: 'Score Breakdown',
+    hideBreakdown: 'Hide Breakdown',
+    requestBooking: 'Request Booking',
+    contactMasked: 'Contact masked until accepted',
+    rescueTitle: 'Rescue Match Activated',
+    bookAllLegs: 'Book All Split Legs',
+    bookLeg: 'Book Leg',
+    assistantTitle: 'CoolMatch Assistant',
+    assistantSub: 'English · മലയാളം · Manglish',
+    ownerTitle: 'Operator Console',
+    ownerDesc: 'Monitor 14-day idle chamber capacity and bulk-update availability across your facilities.',
+    heatstripTitle: '14-Day Idle Capacity Heatstrip',
+    bulkEditor: 'Bulk Capacity Editor',
+    bookingsTitle: 'Bookings & Reservations',
+    bookingsDesc: 'Pending requests do not lock capacity. Acceptance runs atomically and unlocks direct operator contact.',
+  },
+  ml: {
+    brandSub: 'കേരള കോൾഡ്-ചെയിൻ ശൃംഖല',
+    navSearch: 'സംഭരണം കണ്ടെത്തുക',
+    navBookings: 'ബുക്കിംഗുകൾ',
+    navOwner: 'ഓപ്പറേറ്റർ കൺസോൾ',
+    rankingBtn: 'സ്കോറിംഗ് രീതി',
+    signIn: 'സൈൻ ഇൻ',
+    signOut: 'പുറത്തുകടക്കുക',
+    heroTitle: 'കേരളത്തിലെ മികച്ച കോൾഡ് സ്റ്റോറേജുകളുമായി നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ ബന്ധിപ്പിക്കൂ',
+    heroDesc:
+      'ഇംഗ്ലീഷ്, മലയാളം, മംഗ്ലീഷ് എന്നിവയിൽ തിരയുക. ഓരോ ഫലത്തിനും വ്യക്തമായ സ്കോർ വിവരങ്ങളും സ്വകാര്യതാ സുരക്ഷയും ലഭ്യമാണ്.',
+    smartPlaceholder: 'ഉദാ: "ആലപ്പുഴയിൽ 5 ടൺ മീൻ നാളെ" അല്ലെങ്കിൽ "50t fish Alappuzha urgent"',
+    searchBtn: 'ചേമ്പറുകൾ കണ്ടെത്തുക',
+    parsing: 'വിശകലനം…',
+    matching: 'തിരയുന്നു…',
+    voiceTip: 'വോയ്‌സ് തിരയൽ (EN/ML)',
+    commodity: 'ഉൽപ്പന്നം',
+    tonnes: 'അളവ് (ടൺ)',
+    location: 'സ്ഥലം',
+    startDate: 'തുടങ്ങുന്ന തീയതി',
+    duration: 'ദിവസങ്ങൾ',
+    urgency: 'അടിയന്തിരത',
+    normal: 'സാധാരണ',
+    high: 'ഉയർന്നത്',
+    emergency: 'അടിയന്തരം',
+    tempFit: 'താപനില',
+    distance: 'ദൂരം',
+    price: 'നിരക്ക്',
+    reliability: 'വിശ്വാസ്യത',
+    sameDayBonus: '0.9× അതേ-ദിവസ പെനാൽറ്റി ബോണസ് സജീവം',
+    scoreBreakdown: 'സ്കോർ വിശദീകരണം',
+    hideBreakdown: 'മറയ്ക്കുക',
+    requestBooking: 'ബുക്ക് ചെയ്യുക',
+    contactMasked: 'അംഗീകരിക്കും വരെ നമ്പർ മറച്ചിരിക്കും',
+    rescueTitle: 'റെസ്ക്യൂ മാച്ച് സജീവമായി',
+    bookAllLegs: 'എല്ലാ ഭാഗങ്ങളും ബുക്ക് ചെയ്യുക',
+    bookLeg: 'ബുക്ക് ചെയ്യുക',
+    assistantTitle: 'CoolMatch സഹായി',
+    assistantSub: 'ഇംഗ്ലീഷ് · മലയാളം · മംഗ്ലീഷ്',
+    ownerTitle: 'ഓപ്പറേറ്റർ കൺസോൾ',
+    ownerDesc: '14 ദിവസത്തെ ഒഴിവുള്ള ശേഷി നിരീക്ഷിക്കാനും മൊത്തത്തിൽ പുതുക്കാനും ഇവിടെ സാധിക്കും.',
+    heatstripTitle: '14 ദിവസത്തെ ഒഴിവ് ഹീറ്റ്‌സ്ട്രിപ്പ്',
+    bulkEditor: 'ബൾക്ക് കപ്പാസിറ്റി എഡിറ്റർ',
+    bookingsTitle: 'ബുക്കിംഗുകളും റിസർവേഷനുകളും',
+    bookingsDesc: 'അംഗീകരിച്ചാൽ മാത്രമേ ശേഷി ലോക്ക് ചെയ്യുകയും ഓപ്പറേറ്റർ നമ്പർ തുറക്കുകയും ചെയ്യൂ.',
+  },
+};
+
+export function t(lang: Lang, key: string): string {
+  return STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
+}
+
+export function formatINR(amount: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
